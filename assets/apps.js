@@ -31,7 +31,7 @@ window.STRATBIZ_APPS = [
     categoria: 'Plan de negocios',
     descripcion: 'Registra tus productos, costos y gastos, y obtén tu proyección financiera en una hoja propia.',
     icono: '📊',
-    url: 'https://sites.google.com/view/stratbiz/plan-de-negocios/financiero'
+    url: 'https://stratbiz.github.io/plan-financiero/index.html'
   },
   {
     nombre: 'Salario Bruto',
@@ -45,6 +45,6 @@ window.STRATBIZ_APPS = [
     categoria: 'Herramientas',
     descripcion: 'Registra tus avances y aprendizajes durante el programa.',
     icono: '📝',
-    url: 'https://sites.google.com/view/stratbiz/mi-bit%C3%A1cora'
+    url: 'https://stratbiz.github.io/bitacora/index.html'
   }
 ];
