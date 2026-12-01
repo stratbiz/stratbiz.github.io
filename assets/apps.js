@@ -17,7 +17,7 @@ window.STRATBIZ_APPS = [
     categoria: 'Cursos',
     descripcion: 'Tus cursos en línea: lecciones, quiz por módulo y constancia con folio verificable. Entras con tu WhatsApp y tu NIP.',
     icono: '🎓',
-    url: 'https://stratbiz.github.io/aula-stratbiz/'
+    url: 'https://stratbiz.github.io/aula/'
   },
   {
     nombre: 'Datos del Negocio',
