@@ -38,7 +38,7 @@ window.STRATBIZ_APPS = [
     categoria: 'Plan de negocios',
     descripcion: 'Calcula el costo real de un sueldo para planear la contratación de tu equipo.',
     icono: '💼',
-    url: 'https://sites.google.com/view/stratbiz/plan-de-negocios/salario-bruto'
+    url: 'https://stratbiz.github.io/salario-bruto/'
   },
   {
     nombre: 'Mi bitácora',
