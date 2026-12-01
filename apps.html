@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apps | StratBiz</title>
+  <meta name="description" content="Apps StratBiz: herramientas gratuitas para emprendedores y alumnos de los cursos StratBiz.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%230066CC'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span>StratBiz</a>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="index.html#sobre-mi">Sobre mí</a>
+      <a class="active" href="apps.html" aria-current="page">Apps</a>
+      <a href="index.html#contacto">Contacto</a>
+      <a class="cta" href="index.html#diagnostico">Diagnóstico gratis</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>Apps StratBiz</h1>
+    <p>Herramientas para emprendedores y alumnos de los cursos StratBiz. Entras con el acceso que te da tu programa.</p>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría"></div>
+  <div class="apps-grid" id="apps-grid"></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> StratBiz. Todos los derechos reservados.</span>
+    <span><a href="index.html">Inicio</a> · <a href="aviso-de-privacidad.html">Aviso de privacidad</a></span>
+  </div>
+</footer>
+
+<script src="assets/apps.js"></script>
+<script src="assets/main.js"></script>
+<script>
+(function () {
+  var apps = window.STRATBIZ_APPS || [];
+  var grid = document.getElementById('apps-grid');
+  var filters = document.getElementById('filters');
+  var cats = ['Todas'];
+  apps.forEach(function (a) { if (cats.indexOf(a.categoria) === -1) cats.push(a.categoria); });
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function render(cat) {
+    grid.innerHTML = apps.filter(function (a) { return cat === 'Todas' || a.categoria === cat; }).map(function (a) {
+      var action = a.url
+        ? '<a class="btn btn-pri" href="' + esc(a.url) + '" target="_blank" rel="noopener">Abrir app ↗</a>'
+        : '<span class="badge-soon">Próximamente</span>';
+      return '<article class="app' + (a.url ? '' : ' soon') + '">' +
+        '<div class="icon" aria-hidden="true">' + esc(a.icono) + '</div>' +
+        '<div class="cat">' + esc(a.categoria) + '</div>' +
+        '<h3>' + esc(a.nombre) + '</h3>' +
+        '<p>' + esc(a.descripcion) + '</p>' + action + '</article>';
+    }).join('');
+    filters.querySelectorAll('.chip').forEach(function (c) {
+      var on = c.getAttribute('data-cat') === cat;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  filters.innerHTML = cats.map(function (c) {
+    return '<button type="button" class="chip" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+  }).join('');
+  filters.addEventListener('click', function (e) {
+    var b = e.target.closest('.chip');
+    if (b) render(b.getAttribute('data-cat'));
+  });
+  render('Todas');
+})();
+</script>
+</body>
+</html>
