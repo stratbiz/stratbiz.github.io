@@ -97,6 +97,21 @@ p { margin: 0; }
 .stat strong { display: block; font-size: clamp(32px, 4.4vw, 44px); font-weight: 700; letter-spacing: -0.02em; }
 .stat > span { font-size: 14px; color: var(--secondary); }
 
+/* Portada en dos columnas: logo a la izquierda, texto a la derecha */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 64px); align-items: center; text-align: left; }
+.hero-logo svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; overflow: visible; }
+.hero-grid h1 { font-size: clamp(36px, 5.2vw, 60px); }
+.hero-grid .lead { margin: 22px 0 32px; }
+.hero-grid .actions, .hero-grid .stats { justify-content: flex-start; }
+.hero-grid .stats { margin-top: 44px; gap: clamp(24px, 4vw, 48px); }
+@media (max-width: 860px) {
+  .hero { padding-top: 48px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; text-align: center; }
+  .hero-logo svg { max-width: 240px; }
+  .hero-grid .lead { margin: 22px auto 32px; }
+  .hero-grid .actions, .hero-grid .stats { justify-content: center; }
+}
+
 .marquee { background: var(--surface); overflow: hidden; padding: 16px 0; border-top: 1px solid var(--divider); border-bottom: 1px solid var(--divider); }
 .marquee-track { display: flex; width: max-content; gap: 56px; animation: marquee 32s linear infinite; }
 .marquee-track span { font-size: 15px; font-weight: 500; color: var(--secondary); white-space: nowrap; }

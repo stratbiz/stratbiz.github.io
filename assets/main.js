@@ -34,6 +34,12 @@
     reveals.forEach(function (el) { el.classList.add('visible'); });
   }
 
+  /* ---------- Estrella del logo: recorre «strat» y aterriza en su lugar ---------- */
+  var starMove = document.getElementById('starMove');
+  if (starMove && !reduceMotion && typeof starMove.beginElement === 'function') {
+    starMove.beginElement();
+  }
+
   /* ---------- Palabra que cambia en la portada ---------- */
   var rot = document.getElementById('rotator');
   if (rot && !reduceMotion) {
