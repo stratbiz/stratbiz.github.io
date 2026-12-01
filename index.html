@@ -34,7 +34,27 @@
 <main>
   <!-- Portada -->
   <div class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div class="hero-logo">
+        <svg viewBox="0 0 920 765" role="img" aria-labelledby="logo-title">
+          <title id="logo-title">StratBiz</title>
+          <image href="assets/logo-stratbiz-texto.png" width="920" height="765"/>
+          <!-- Estrella: posición final arriba a la derecha de la segunda «t»; main.js la hace recorrer «strat» -->
+          <g transform="translate(820.5 100)">
+            <g id="logo-star">
+              <animateMotion id="starMove" begin="indefinite" dur="2.6s" fill="freeze" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".4 0 .2 1"
+                path="M -813.5 299 Q -783.5 219 -741.5 234 Q -693.5 -11 -621.5 -21 Q -533.5 -21 -453.5 249 Q -358.5 169 -263.5 249 Q -183.5 -11 -129.5 -21 Q -53.5 -71 0 0"/>
+              <g>
+                <animateTransform attributeName="transform" type="rotate" begin="starMove.begin" dur="2.6s" fill="freeze" values="-720;0" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .2 1"/>
+                <animateTransform attributeName="transform" type="scale" additive="sum" begin="starMove.begin" dur="2.6s" fill="freeze" values=".5;.55;1.15;1" keyTimes="0;.8;.93;1"/>
+                <animate attributeName="opacity" begin="starMove.begin" dur=".35s" fill="freeze" values="0;1"/>
+                <polygon fill="#232323" points="36,-80 36,-14 80,37 14,37 -36,80 -36,14 -80,-37 -14,-37"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-text">
       <span class="eyebrow">Transformación digital para MiPymes</span>
       <h1>IA aplicada a tu<br><span class="rotator" id="rotator" data-words="marketing|ventas|equipo|finanzas|operación">marketing</span></h1>
       <p class="lead">Estrategia que transforma, tecnología que impulsa. Integramos IA generativa, automatización y marketing en tu negocio. Sin jerga técnica, con resultados medibles.</p>
@@ -46,6 +66,7 @@
         <div class="stat"><strong><span data-count="15">15</span>+</strong><span>años impulsando PyMEs</span></div>
         <div class="stat"><strong><span data-count="7">7</span></strong><span>estados atendidos</span></div>
         <div class="stat"><strong><span data-count="5">5</span></strong><span>sectores de especialidad</span></div>
+      </div>
       </div>
     </div>
   </div>
