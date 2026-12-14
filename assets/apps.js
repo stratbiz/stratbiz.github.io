@@ -22,20 +22,12 @@ window.STRATBIZ_APPS = [
     url: 'https://stratbiz.github.io/aula/'
   },
   {
-    nombre: 'Datos del Negocio',
-    categoria: 'Plan de negocios',
-    descripcion: 'Captura la información base de tu negocio: giro, propuesta de valor, clientes y operación.',
-    icono: '🗂️',
-    imagen: 'assets/img/apps/datos-negocio.jpg',
-    url: 'https://sites.google.com/view/stratbiz/plan-de-negocios/datos-del-negocio'
-  },
-  {
-    nombre: 'Plan Financiero',
-    categoria: 'Plan de negocios',
-    descripcion: 'Registra tus productos, costos y gastos, y obtén tu proyección financiera en una hoja propia.',
-    icono: '📊',
-    imagen: 'assets/img/apps/plan-financiero.jpg',
-    url: 'https://stratbiz.github.io/plan-financiero/index.html'
+    nombre: 'Mi bitácora',
+    categoria: 'Herramientas',
+    descripcion: 'Registra tus avances y aprendizajes durante el programa.',
+    icono: '📝',
+    imagen: 'assets/img/apps/bitacora.jpg',
+    url: 'https://stratbiz.github.io/bitacora/index.html'
   },
   {
     nombre: 'Salario Bruto',
@@ -46,11 +38,11 @@ window.STRATBIZ_APPS = [
     url: 'https://stratbiz.github.io/salario-bruto/'
   },
   {
-    nombre: 'Mi bitácora',
-    categoria: 'Herramientas',
-    descripcion: 'Registra tus avances y aprendizajes durante el programa.',
-    icono: '📝',
-    imagen: 'assets/img/apps/bitacora.jpg',
-    url: 'https://stratbiz.github.io/bitacora/index.html'
+    nombre: 'Plan Financiero',
+    categoria: 'Plan de negocios',
+    descripcion: 'Registra tus productos, costos y gastos, y obtén tu proyección financiera en una hoja propia.',
+    icono: '📊',
+    imagen: 'assets/img/apps/plan-financiero.jpg',
+    url: 'https://stratbiz.github.io/plan-financiero/index.html'
   }
 ];
