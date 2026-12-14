@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/apps-propuesta.css">
 </head>
 <body>
 
@@ -30,18 +31,37 @@
 </header>
 
 <main class="wrap">
-  <div class="page-head">
-    <h1>Apps StratBiz</h1>
-    <p>Herramientas para emprendedores y alumnos de los cursos StratBiz. Entras con el acceso que te da tu programa.</p>
+  <div class="va-head">
+    <div>
+      <h1>Apps StratBiz</h1>
+      <p>Herramientas para emprendedores y alumnos de los cursos StratBiz. Entras con el acceso que te da tu programa.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría"></div>
   </div>
-  <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría"></div>
-  <div class="apps-grid" id="apps-grid"></div>
+  <div class="va-list" id="apps-grid"></div>
+  <noscript>
+    <ul class="noscript-list">
+      <li><a href="https://stratbiz.github.io/aula/">Aula StratBiz</a></li>
+      <li><a href="https://sites.google.com/view/stratbiz/plan-de-negocios/datos-del-negocio">Datos del Negocio</a></li>
+      <li><a href="https://stratbiz.github.io/plan-financiero/index.html">Plan Financiero</a></li>
+      <li><a href="https://stratbiz.github.io/salario-bruto/">Salario Bruto</a></li>
+      <li><a href="https://stratbiz.github.io/bitacora/index.html">Mi bitácora</a></li>
+    </ul>
+  </noscript>
+  <section class="band" aria-labelledby="band-title">
+    <img src="assets/img/cafeteria.jpg" alt="Barista de una cafetería entrega un café a un cliente" loading="lazy" width="1587" height="794">
+    <div class="band-text">
+      <h2 id="band-title">¿No sabes por cuál empezar?</h2>
+      <p>Cinco preguntas y te digo qué conviene a tu negocio.</p>
+      <a class="btn" href="index.html#diagnostico">Haz el diagnóstico gratis</a>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
   <div class="wrap">
     <span>© <span data-year>2026</span> StratBiz. Todos los derechos reservados.</span>
-    <span><a href="index.html">Inicio</a> · <a href="aviso-de-privacidad.html">Aviso de privacidad</a></span>
+    <nav aria-label="Pie de página"><a href="index.html">Inicio</a><a href="aviso-de-privacidad.html">Aviso de privacidad</a></nav>
   </div>
 </footer>
 
@@ -60,25 +80,22 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-
-  function render(cat) {
-    grid.innerHTML = apps.filter(function (a) { return cat === 'Todas' || a.categoria === cat; }).map(function (a) {
-      var action = a.url
-        ? '<a class="btn btn-pri" href="' + esc(a.url) + '" target="_blank" rel="noopener">Abrir app ↗</a>'
-        : '<span class="badge-soon">Próximamente</span>';
-      return '<article class="app' + (a.url ? '' : ' soon') + '">' +
-        '<div class="icon" aria-hidden="true">' + esc(a.icono) + '</div>' +
-        '<div class="cat">' + esc(a.categoria) + '</div>' +
-        '<h3>' + esc(a.nombre) + '</h3>' +
-        '<p>' + esc(a.descripcion) + '</p>' + action + '</article>';
-    }).join('');
+  function shot(a, eager) {
+    if (!a.imagen) return '';
+    return '<figure class="shot"><img src="' + esc(a.imagen) + '" alt="Pantalla de ' + esc(a.nombre) + '" width="1280" height="800"' + (eager ? '' : ' loading="lazy"') + '></figure>';
+  }
+  function action(a) {
+    return a.url
+      ? '<a class="btn btn-pri" href="' + esc(a.url) + '" target="_blank" rel="noopener">Abrir ' + esc(a.nombre) + '<span class="sr-only"> (se abre en otra pestaña)</span></a>'
+      : '<span class="badge-soon">Próximamente</span>';
+  }
+  function marcar(cat) {
     filters.querySelectorAll('.chip').forEach(function (c) {
       var on = c.getAttribute('data-cat') === cat;
       c.classList.toggle('active', on);
       c.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
-
   filters.innerHTML = cats.map(function (c) {
     return '<button type="button" class="chip" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
   }).join('');
@@ -86,6 +103,20 @@
     var b = e.target.closest('.chip');
     if (b) render(b.getAttribute('data-cat'));
   });
+
+  function render(cat) {
+    var lista = apps.filter(function (a) { return cat === 'Todas' || a.categoria === cat; });
+    grid.innerHTML = lista.map(function (a, i) {
+      var lead = cat === 'Todas' && i === 0;
+      if (lead) {
+        return '<article class="va-row lead">' + shot(a, true) +
+          '<div class="va-text"><div><div class="label">' + esc(a.categoria) + '</div><h2>' + esc(a.nombre) + '</h2><p>' + esc(a.descripcion) + '</p></div>' + action(a) + '</div></article>';
+      }
+      return '<article class="va-row">' + shot(a, i < 2) +
+        '<div class="va-text"><div class="label">' + esc(a.categoria) + '</div><h2>' + esc(a.nombre) + '</h2><p>' + esc(a.descripcion) + '</p>' + action(a) + '</div></article>';
+    }).join('');
+    marcar(cat);
+  }
   render('Todas');
 })();
 </script>
