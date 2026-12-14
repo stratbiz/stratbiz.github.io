@@ -226,7 +226,7 @@
     var q = QUESTIONS[idx];
     var cur = answers[q.id];
     var html = '<div class="step">' +
-      '<div class="progress"><div style="width:' + Math.round((idx / QUESTIONS.length) * 100) + '%"></div></div>' +
+      '<div class="progress"><div style="transform:scaleX(' + (idx / QUESTIONS.length).toFixed(2) + ')"></div></div>' +
       '<div class="q-count">Pregunta ' + (idx + 1) + ' de ' + QUESTIONS.length + '</div>' +
       '<div class="q-title">' + esc(q.title) + '</div>' +
       '<div class="q-help">' + esc(q.help) + '</div>' +
@@ -286,7 +286,7 @@
     var pot = answers.horas;
 
     var html = '<div class="step">' +
-      '<div class="progress"><div style="width:100%"></div></div>' +
+      '<div class="progress"><div style="transform:scaleX(1)"></div></div>' +
       '<div class="q-title">Tu mapa de automatización</div>' +
       '<div class="q-help">' + esc(labelOf('giro', giro)) + ' · ' + esc(labelOf('equipo', answers.equipo)) + '</div>' +
       '<div class="result-top">' +

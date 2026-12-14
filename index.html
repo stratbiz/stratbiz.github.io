@@ -9,10 +9,11 @@
   <meta property="og:description" content="IA generativa, automatización y marketing para MiPymes. Sin jerga técnica, con resultados medibles.">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#FFFFFF">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%230066CC'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23073988'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
@@ -20,7 +21,7 @@
 <header class="header">
   <div class="wrap">
     <a class="brand" href="index.html"><span class="dot"></span>StratBiz</a>
-    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <nav class="nav" aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#sobre-mi">Sobre mí</a>
@@ -55,9 +56,8 @@
         </svg>
       </div>
       <div class="hero-text">
-      <span class="eyebrow">Transformación digital para MiPymes</span>
       <h1>IA aplicada a tu<br><span class="rotator" id="rotator" data-words="marketing|ventas|equipo|finanzas|operación">marketing</span></h1>
-      <p class="lead">Estrategia que transforma, tecnología que impulsa. Integramos IA generativa, automatización y marketing en tu negocio. Sin jerga técnica, con resultados medibles.</p>
+      <p class="lead">Para tu MiPyme, sin jerga técnica y con resultados medibles.</p>
       <div class="actions">
         <a class="btn btn-pri" href="#diagnostico">Haz tu diagnóstico gratis</a>
         <a class="btn btn-sec" href="#servicios">Conoce los servicios</a>
@@ -71,11 +71,12 @@
     </div>
   </div>
 
-  <div class="marquee" aria-label="Herramientas y respaldo">
-    <div class="marquee-track">
-      <span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Meta Ads</span><span>Google Ads</span><span>Google Workspace</span><span>Apps Script</span><span>Canva</span><span>Respaldo del Tecnológico de Monterrey</span>
-      <span aria-hidden="true">Claude</span><span aria-hidden="true">ChatGPT</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">Meta Ads</span><span aria-hidden="true">Google Ads</span><span aria-hidden="true">Google Workspace</span><span aria-hidden="true">Apps Script</span><span aria-hidden="true">Canva</span><span aria-hidden="true">Respaldo del Tecnológico de Monterrey</span>
-    </div>
+  <!-- Franja con foto y slogan -->
+  <div class="wrap manifesto-block">
+    <figure class="band">
+      <img src="assets/img/cafeteria.jpg" width="1587" height="794" alt="La dueña de una cafetería sonríe mientras cobra a un cliente en la barra; junto a ella, una tableta con los pedidos" loading="lazy">
+    </figure>
+    <p class="manifesto"><span>Estrategia que transforma,</span> <span class="accent">tecnología que impulsa.</span></p>
   </div>
 
   <!-- Diagnóstico -->
@@ -83,9 +84,8 @@
     <div class="wrap diag">
       <div class="diag-side reveal">
         <div class="sec-head" style="margin-bottom:0">
-          <div class="kicker">Diagnóstico gratuito</div>
           <h2>¿Dónde pierde horas tu negocio?</h2>
-          <p>Responde 5 preguntas en menos de un minuto y recibe tu mapa de automatización con IA.</p>
+          <p>Diagnóstico gratis: responde 5 preguntas en menos de un minuto y recibe tu mapa de automatización con IA.</p>
         </div>
         <ul>
           <li><span class="num">1</span><span>Identifica las áreas donde la IA te ahorra más tiempo.</span></li>
@@ -103,24 +103,26 @@
   <section id="servicios">
     <div class="wrap">
       <div class="sec-head reveal">
-        <div class="kicker">Cómo te ayudamos</div>
         <h2>Soluciones prácticas, no experimentos.</h2>
         <p>Herramientas de IA y modelos de negocio que entusiasman a tu equipo, eliminan el trabajo tedioso y traen clientes de forma sostenible.</p>
       </div>
       <div class="services">
         <article class="service reveal">
+          <div class="media"><img src="assets/img/hotel-recepcion.jpg" width="1264" height="948" alt="Recepcionista de un hotel boutique responde reservas y mensajes de huéspedes en su laptop, detrás de un mostrador de madera" loading="lazy"></div>
           <div class="n">01</div>
           <h3>Integración de IA generativa</h3>
           <p>Diseñamos e implementamos asistentes virtuales, prompts optimizados y agentes autónomos adaptados a los flujos reales de tu empresa.</p>
           <div class="tools"><span>Claude</span><span>ChatGPT</span><span>Gemini</span></div>
         </article>
         <article class="service reveal">
+          <div class="media media-app"><img src="assets/img/aula-stratbiz.jpg" width="1084" height="980" alt="Vista de Aula StratBiz: panel de cursos del alumno, constancia verificable con código QR e insignia obtenida" loading="lazy"></div>
           <div class="n">02</div>
           <h3>Capacitación ejecutiva y de equipos</h3>
           <p>Programas intensivos, seminarios y talleres a la medida para directivos y colaboradores sobre la adopción práctica de IA.</p>
           <div class="tools"><span>Talleres</span><span>Cursos</span><span>Aula StratBiz</span></div>
         </article>
         <article class="service reveal">
+          <div class="media"><img src="assets/img/vivero-nochebuenas.jpg" width="1264" height="948" alt="Productor de un vivero toma con su celular una foto de nochebuenas rojas para publicarla en redes sociales" loading="lazy"></div>
           <div class="n">03</div>
           <h3>Marketing digital y performance</h3>
           <p>Estrategias omnicanal con retorno medible: campañas respaldadas por datos y embudos de conversión que maximizan el retorno de tu inversión publicitaria.</p>
@@ -143,7 +145,7 @@
       </div>
       <div class="about-text reveal">
         <p class="quote">No somos una agencia más de marketing. Somos tu equipo interno de transformación digital.</p>
-        <p>Formado en el programa "Embajadores" del Tecnológico de Monterrey, combino certificaciones internacionales con un conocimiento profundo de los retos comerciales del mercado mexicano.</p>
+        <p>Formado en el programa “Embajadores” del Tecnológico de Monterrey, combino certificaciones internacionales con un conocimiento profundo de los retos comerciales del mercado mexicano.</p>
         <p>La meta: que directores y gerentes usen la IA generativa para dejar de operar en modo reactivo y tomar decisiones con datos concretos.</p>
       </div>
     </div>
